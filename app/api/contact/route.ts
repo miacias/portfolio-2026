@@ -1,6 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkBotId } from "botid/server";
 
 export async function POST(req: NextRequest) {
+  // verifies if request is coming from bot using BotId by Vercel
+  const verification = await checkBotId();
+
+  if (verification.isBot) {
+    return NextResponse.json(
+      { error: "Request blocked" },
+      { status: 403 },
+    );
+  }
+
+  // continues processing request if not from bot
   const { name, email, message } = await req.json();
 
   const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
