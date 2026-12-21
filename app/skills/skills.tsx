@@ -1,5 +1,6 @@
 import {
   TbBrandAdobePhotoshop,
+  TbBrandCSharp,
   TbBrandMysql,
   TbBrandRedux,
   TbSql,
@@ -27,6 +28,7 @@ import {
   FaFigma,
   FaGit,
   FaGithub,
+  FaMicrosoft,
   FaNodeJs,
   FaReact,
   FaServer,
@@ -36,6 +38,7 @@ import {
 } from "react-icons/fa";
 import {
   SiAxios,
+  SiDotnet,
   SiExpress,
   SiHandlebarsdotjs,
   SiInsomnia,
@@ -86,6 +89,7 @@ export const skills: SkillSection[] = [
     items: [
       { label: "JavaScript", icon: RiJavascriptLine },
       { label: "TypeScript", icon: TbBrandTypescript },
+      { label: "C# (C Sharp)", icon: TbBrandCSharp },
       { label: "jQuery", icon: BiLogoJquery },
       { label: "SQL", icon: TbSql },
       { label: "HTML5", icon: BiLogoHtml5 },
@@ -127,9 +131,11 @@ export const skills: SkillSection[] = [
       { label: "Frameworks", kind: "subheading" },
       { label: "Node.js", icon: FaNodeJs },
       { label: "Express.js", icon: SiExpress },
+      { label: ".NET", icon: SiDotnet },
       { label: "Testing", kind: "subheading" },
       { label: "Mocha", icon: SiMocha },
       { label: "SuperTest", icon: BiTransfer },
+      { label: "MSTest", icon: FaMicrosoft },
       { label: "Authentication & APIs", kind: "subheading" },
       { label: "JWT Authentication", icon: SiJsonwebtokens },
       { label: "RESTful APIs", icon: BiTransfer },
