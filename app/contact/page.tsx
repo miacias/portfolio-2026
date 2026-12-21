@@ -7,12 +7,27 @@ import { MdEmail } from "react-icons/md";
 import { IoIosPin } from "react-icons/io";
 // api
 import { contactFormSubmit } from "../api/email";
+import { getTimestamp, isUnder } from "../../utils/timestamp";
 
 export default function ContactPage() {
   const [contactData, setContactData] = useState({});
+  const [formStartTime, setFormStartTime] = useState("");
+
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const isSubmitAllowed = !formStartTime || isUnder(formStartTime, 1);
+
+    if (!isSubmitAllowed) return; // prevent submission if under time threshold to block bots
+
+    contactFormSubmit(e);
+    setFormStartTime("");
+  };
 
   const contactFormChange = (e: React.ChangeEvent<HTMLFormElement>) => {
     const { name, value } = e.target;
+    if (Object.keys(contactData).length === 0) { // first change in the form, set start time for bot prevention
+      setFormStartTime(getTimestamp());
+    }
     setContactData({ ...contactData, [name]: value });
   };
 
@@ -34,7 +49,7 @@ export default function ContactPage() {
         <form
           id="contact-form"
           autoComplete="off"
-          onSubmit={contactFormSubmit}
+          onSubmit={handleFormSubmit}
           onChange={contactFormChange}
           aria-live="assertive"
           className="space-y-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
@@ -83,11 +98,11 @@ export default function ContactPage() {
             <li className="flex items-center gap-3">
               <FaPhoneAlt className="text-purple-700" aria-hidden="true" />
               <a
-                href="tel:1-215-779-8590"
+                href="tel:1-484-247-4780"
                 title="call me"
                 className="hover:text-purple-700 hover:underline"
               >
-                (215) 779-8590
+                (484) 247-4780
               </a>
             </li>
 
