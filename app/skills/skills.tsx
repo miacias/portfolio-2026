@@ -12,6 +12,7 @@ import {
 import {
   BiLogoGraphql,
   BiLogoJquery,
+  BiLogoHeroku,
   BiLogoHtml5,
   BiLogoCss3,
   BiLogoMarkdown,
@@ -37,7 +38,6 @@ import {
   SiAxios,
   SiExpress,
   SiHandlebarsdotjs,
-  SiHeroku,
   SiInsomnia,
   SiJest,
   SiJsonwebtokens,
@@ -53,7 +53,6 @@ import {
   SiSwagger,
   SiNpm,
   SiNvm,
-  SiCanva,
   SiExcalidraw,
   SiJira,
   SiConfluence,
@@ -65,7 +64,7 @@ import { RiJavascriptLine } from "react-icons/ri";
 import { DiResponsive } from "react-icons/di";
 import { IoAccessibilitySharp } from "react-icons/io5";
 import { VscVscode } from "react-icons/vsc";
-import { LuFile } from "react-icons/lu";
+import { LuFile } from "react-icons/lu"; // fallback
 import { GrOracle } from "react-icons/gr";
 import type { IconType } from "react-icons";
 
@@ -172,11 +171,11 @@ export const skills: SkillSection[] = [
       { label: "Oracle SQL Developer", icon: LuFile },
       { label: "Deployment", kind: "subheading" },
       { label: "Docker", icon: FaDocker },
-      { label: "Heroku", icon: SiHeroku },
+      { label: "Heroku", icon: BiLogoHeroku },
       { label: "Vercel", icon: TbBrandVercel },
       { label: "Design Tools", kind: "subheading" },
       { label: "Figma", icon: FaFigma },
-      { label: "Canva", icon: SiCanva },
+      { label: "Canva", icon: LuFile },
       { label: "Excalidraw", icon: SiExcalidraw },
       { label: "Adobe Photoshop", icon: TbBrandAdobePhotoshop },
       { label: "Project Management", kind: "subheading" },
